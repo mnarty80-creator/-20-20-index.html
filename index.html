@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>عزنا بطبعنا - اليوم الوطني السعودي</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Tajawal', sans-serif;
+      background: linear-gradient(rgba(0, 108, 53, 0.9), rgba(0, 108, 53, 0.9)), 
+                  url('https://upload.wikimedia.org/wikipedia/commons/0/0d/Flag_of_Saudi_Arabia.svg') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+      font-size: 1.5em;
+      margin-bottom: 30px;
+    }
+
+    #countdown {
+      font-size: 2em;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px 25px;
+      border-radius: 15px;
+      display: inline-block;
+      animation: pulse 2s infinite;
+      margin-bottom: 20px;
+    }
+
+    .quiz {
+      background: rgba(0,0,0,0.4);
+      padding: 20px;
+      border-radius: 15px;
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .quiz h2 {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+
+    .quiz button {
+      margin: 8px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #006c35;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+      width: 90%;
+      max-width: 250px;
+    }
+
+    .quiz button:hover {
+      background: #00994d;
+      transform: scale(1.05);
+    }
+
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    #anthemButton {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: #006c35;
+      color: white;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    #anthemButton:hover {
+      background: #00994d;
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes pulse {
+      0% {transform: scale(1);}
+      50% {transform: scale(1.1);}
+      100% {transform: scale(1);}
+    }
+
+    /* Media Queries للأجهزة الصغيرة */
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2em;
+      }
+      p {
+        font-size: 1.2em;
+      }
+      #countdown {
+        font-size: 1.5em;
+        padding: 10px 15px;
+      }
+      .quiz button {
+        font-size: 0.9em;
+        padding: 10px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🇸🇦 اليوم الوطني السعودي 95</h1>
+  <p>عزنا بطبعنا ✨</p>
+
+  <div id="countdown"></div>
+
+  <div class="quiz">
+    <h2>سؤال وطني 🎉</h2>
+    <p id="question"></p>
+    <div id="answers"></div>
+    <p id="result"></p>
+  </div>
+
+  <audio id="anthem" loop>
+    <source src="https://www.nationalanthems.info/sa.mp3" type="audio/mpeg">
+  </audio>
+  <button id="anthemButton" onclick="toggleAnthem()">تشغيل / إيقاف النشيد الوطني</button>
+
+  <script>
+    // عد تنازلي
+    const targetDate = new Date("Sep 23, 2025 00:00:00").getTime();
+    const countdown = document.getElementById("countdown");
+
+    setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      countdown.innerHTML = distance > 0 
+        ? `${days} يوم - ${hours} ساعة - ${minutes} دقيقة - ${seconds} ثانية`
+        : "كل عام والوطن بخير 🇸🇦";
+    }, 1000);
+
+    // الأسئلة بالعربي والإنجليزي
+    const questions = [
+      {
+        text: "متى تم توحيد المملكة العربية السعودية؟",
+        answers: [
+          {text: "1932", correct: true},
+          {text: "1950", correct: false},
+          {text: "1925", correct: false}
+        ]
+      },
+      {
+        text: "What is the capital of Saudi Arabia?",
+        answers: [
+          {text: "Jeddah", correct: false},
+          {text: "Riyadh", correct: true},
+          {text: "Mecca", correct: false}
+        ]
+      },
+      {
+        text: "من هو مؤسس المملكة العربية السعودية الحديثة؟",
+        answers: [
+          {text: "الملك عبدالعزيز آل سعود", correct: true},
+          {text: "الملك سعود", correct: false},
+          {text: "الملك فيصل", correct: false}
+        ]
+      },
+      {
+        text: "When is Saudi National Day celebrated?",
+        answers: [
+          {text: "23rd September", correct: true},
+          {text: "1st January", correct: false},
+          {text: "5th June", correct: false}
+        ]
+      }
+    ];
+
+    let currentQuestion = 0;
+    const questionElement = document.getElementById("question");
+    const answersElement = document.getElementById("answers");
+    const resultElement = document.getElementById("result");
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      questionElement.innerHTML = q.text;
+      answersElement.innerHTML = "";
+      resultElement.innerHTML = "";
+      q.answers.forEach(answer => {
+        const button = document.createElement("button");
+        button.innerHTML = answer.text;
+        button.onclick = () => checkAnswer(answer.correct);
+        answersElement.appendChild(button);
+      });
+    }
+
+    function checkAnswer(correct) {
+      if(correct) {
+        resultElement.innerHTML = "إجابة صحيحة 🎉🇸🇦 / Correct 🎉🇸🇦";
+        resultElement.style.color = "lightgreen";
+      } else {
+        resultElement.innerHTML = "إجابة خاطئة ❌ حاول مرة أخرى / Wrong ❌ Try again";
+        resultElement.style.color = "red";
+      }
+      setTimeout(() => {
+        currentQuestion = (currentQuestion + 1) % questions.length;
+        loadQuestion();
+      }, 2000);
+    }
+
+    loadQuestion();
+
+    // تشغيل/إيقاف النشيد الوطني
+    const anthem = document.getElementById("anthem");
+    function toggleAnthem() {
+      if(anthem.paused) anthem.play();
+      else anthem.pause();
+    }
+  </script>
+</body>
+</html>
